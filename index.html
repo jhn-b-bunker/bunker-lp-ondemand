@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bunker · Salesforce On-Demand — estimativa em 24h, pague após validar</title>
+<meta name="description" content="Você paga 100% do Salesforce e usa menos da metade. A Bunker transforma o dado que já está no seu CRM em previsão de pipeline e decisão comercial. Estimativa de escopo, prazo e valor em 24h — você só paga depois de validar a entrega." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#06080c; --graphite:#141a24; --white:#f4f7fb; --muted:#b8c0cc; --faint:#7d8794;
+  --blue:#4c9dff; --blue2:#77b7ff; --glow:rgba(76,157,255,.35);
+  --font-tech:"Chakra Petch",system-ui,sans-serif; --font:"Inter",system-ui,sans-serif;
+  --maxw:1180px; --ease:cubic-bezier(.22,1,.36,1); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--white);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.08}
+p{margin:0}
+em{font-style:normal;color:var(--blue2);text-shadow:0 0 18px var(--glow)}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.eyebrow{display:inline-flex;align-items:center;font-family:var(--font-tech);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  padding:7px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(6px);margin-bottom:22px}
+.sf{height:15px;width:auto;vertical-align:middle;flex:none}
+.eyebrow .sf{margin-right:9px}
+label .sf{height:14px;margin-left:6px;vertical-align:-2px}
+
+/* fundo escuro porém vivo */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 72% 12%,rgba(76,157,255,.08),transparent 60%),
+    radial-gradient(50% 40% at 20% 85%,rgba(255,255,255,.04),transparent 70%),
+    linear-gradient(180deg,#05070b,#06080c 40%,#04060a)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(8,11,16,.6);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.1)}
+.hdr{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:20px}
+.brand{display:inline-flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.hdr-cta{display:flex;align-items:center;gap:14px}
+.phone{font-family:var(--font-tech);font-size:.9rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font);font-weight:600;font-size:.95rem;
+  min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,filter .2s,background .2s}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(180deg,#f5f8fc,#e6ebf2);color:#0b0f16;box-shadow:0 0 20px rgba(76,157,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.03);box-shadow:0 0 30px rgba(76,157,255,.4)}
+.btn .arrow{color:var(--blue)}
+
+/* seções */
+section{position:relative;padding:clamp(70px,12vw,150px) 0}
+.hero{min-height:92vh;display:flex;align-items:center;padding-top:120px}
+.hgrid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4vw,64px);align-items:center}
+.hero-media{position:relative;pointer-events:none;
+  filter:drop-shadow(0 40px 50px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(76,157,255,.14))}
+.hero-media canvas{width:100%;display:block;aspect-ratio:1/1}
+.hero h1{font-size:clamp(2.4rem,1.4rem+3.6vw,4.4rem);max-width:20ch}
+.hero .sub{margin-top:22px;font-size:clamp(1.1rem,.95rem+.7vw,1.45rem);color:var(--muted);max-width:52ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn-lg{min-height:56px;padding:0 30px;font-size:1.02rem}
+.btn-wa-lg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:var(--white)}
+.btn-wa-lg svg{width:18px;height:18px;color:#25d366}
+.trust{display:flex;flex-wrap:wrap;gap:34px;margin-top:46px}
+.trust b{font-family:var(--font-tech);font-weight:700;font-size:1.6rem;display:block}
+.trust span{color:var(--muted);font-size:.9rem;max-width:22ch;display:block;margin-top:4px}
+
+/* painel glass (statement) */
+.statement{display:flex;justify-content:center}
+.glass{position:relative;background:linear-gradient(135deg,rgba(20,26,33,.6),rgba(13,17,23,.44));
+  backdrop-filter:blur(20px) saturate(115%);border:1px solid rgba(255,255,255,.13);border-radius:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 70px -30px rgba(0,0,0,.8),0 0 24px rgba(76,157,255,.06);overflow:hidden}
+.glass::before{content:"";position:absolute;top:0;left:8%;width:30%;height:3px;background:linear-gradient(90deg,transparent,var(--blue),transparent);filter:blur(7px);opacity:.7}
+.statement .glass{max-width:900px;margin:0 auto;padding:clamp(30px,5vw,60px);text-align:center}
+.beat-img{margin:0 0 28px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+.beat-img img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.statement p{font-size:clamp(1.6rem,1rem+2.6vw,3rem);font-weight:600;line-height:1.14}
+.statement .small{margin-top:18px;font-size:clamp(1rem,.9rem+.4vw,1.2rem);color:var(--muted);font-weight:400}
+
+/* escada */
+.head{max-width:760px;margin:0 auto clamp(38px,6vw,60px);text-align:center}
+.head h2{font-size:clamp(1.8rem,1.2rem+2vw,2.8rem)}
+.head p{margin-top:16px;color:var(--muted);font-size:1.1rem}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,22px)}
+.rung{padding:24px 22px 26px;border-radius:18px;background:linear-gradient(135deg,rgba(20,26,33,.6),rgba(13,17,23,.42));
+  backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.13);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 20px rgba(76,157,255,.05)}
+.rung .n{font-family:var(--font-tech);font-weight:700;color:var(--blue2);font-size:1.1rem}
+.rung h3{margin-top:8px;font-family:var(--font-tech);font-size:1.2rem;color:#fff}
+.rung p{margin-top:8px;color:var(--muted);font-size:.92rem;line-height:1.45}
+
+/* prova */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,22px)}
+.stat{padding:26px 22px;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(20,26,33,.6),rgba(13,17,23,.42));
+  backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.stat .num{font-family:var(--font-tech);font-weight:700;font-size:clamp(2rem,1.2rem+2vw,2.8rem);color:#fff}
+.stat .lbl{margin-top:8px;color:var(--muted);font-size:.9rem}
+
+/* oferta */
+.offer .glass{max-width:960px;margin:0 auto;padding:clamp(32px,5vw,56px);text-align:center}
+.offer h2{font-size:clamp(1.7rem,1.1rem+2vw,2.6rem)}
+.offer .sub{margin-top:16px;color:var(--muted);font-size:1.15rem}
+.offer .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.pill{font-family:var(--font-tech);font-size:.86rem;color:var(--white);padding:9px 16px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 16px rgba(76,157,255,.08)}
+
+/* diagnóstico / form */
+.diag{background:linear-gradient(180deg,#06080c,#04060a)}
+.grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(32px,5vw,72px);align-items:center}
+.copy{max-width:44ch}
+.copy h2{font-size:clamp(1.7rem,1.1rem+1.8vw,2.5rem);color:#fff;margin-top:16px}
+.copy p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+.copy .note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem;color:var(--muted)}
+.card{background:radial-gradient(150px 100px at 8% -4%,rgba(76,157,255,.16),transparent 72%),
+   radial-gradient(70% 45% at 50% 114%,rgba(76,157,255,.1),transparent 72%),
+   linear-gradient(180deg,rgba(22,26,33,.72),rgba(13,16,22,.66));
+  backdrop-filter:blur(18px) saturate(115%);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);
+  padding:clamp(26px,2.6vw,40px);box-shadow:0 44px 100px -34px rgba(0,0,0,.8)}
+.field{margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;margin-bottom:8px;font-weight:500;font-size:.88rem;color:var(--muted)}
+label .req{color:var(--blue2)}
+input,textarea{width:100%;font-family:var(--font);font-size:1rem;color:var(--white);background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder,textarea::placeholder{color:rgba(184,192,204,.5)}
+input:focus,textarea:focus{outline:none;border-color:rgba(76,157,255,.6);box-shadow:0 0 0 3px rgba(76,157,255,.16);background:rgba(255,255,255,.07)}
+textarea{min-height:120px;resize:vertical}
+.submit{width:100%;min-height:56px;margin-top:6px;font-weight:600;color:#0b0f16;border-radius:14px;border:1px solid rgba(255,255,255,.55);
+  background:linear-gradient(180deg,#f5f8fc,#e6ebf2);cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.85);
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .2s,box-shadow .2s,filter .2s}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.02);box-shadow:0 20px 44px -16px rgba(0,0,0,.66),0 0 24px rgba(76,157,255,.2)}
+.submit .arrow{color:var(--blue)}
+.consent{color:var(--faint);font-size:.82rem;margin-top:14px}
+.wa-sec{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:.9rem;color:var(--muted);
+  padding:11px 15px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);transition:background .2s,border-color .2s}
+.wa-sec:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+.wa-sec svg{width:16px;height:16px;color:#25d366}
+
+/* wa flutuante */
+.wa-fab{position:fixed;right:clamp(20px,5vw,40px);bottom:clamp(20px,5vh,40px);z-index:200;width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;color:#25d366;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(76,157,255,.14)}
+.wa-fab svg{width:20px;height:20px}
+
+footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:.85rem;text-align:center}
+
+/* reveal — entrada ease-out lenta, saída ease-in rápida (reversível no scroll) */
+.reveal{opacity:0;transform:translateY(32px);filter:blur(6px);will-change:opacity,transform;
+  transition:opacity .34s ease-in,transform .34s ease-in,filter .34s ease-in}
+.reveal.in{opacity:1;transform:none;filter:blur(0);
+  transition:opacity .72s var(--ease),transform .72s var(--ease),filter .72s var(--ease)}
+/* variantes de direção */
+.reveal.r-left{transform:translateX(-46px)}
+.reveal.r-right{transform:translateX(46px)}
+.reveal.r-zoom{transform:scale(.92)}
+.reveal.r-rise{transform:translateY(46px) scale(.97)}
+.reveal.r-left.in,.reveal.r-right.in,.reveal.r-zoom.in,.reveal.r-rise.in{transform:none}
+/* stagger — filhos de grades entram em cascata (só na entrada) */
+.trust .reveal:nth-child(1).in,.ladder .reveal:nth-child(1).in,.stats .reveal:nth-child(1).in{transition-delay:0s}
+.trust>div:nth-child(2),.ladder .reveal:nth-child(2).in,.stats .reveal:nth-child(2).in{transition-delay:.08s}
+.ladder .reveal:nth-child(3).in,.stats .reveal:nth-child(3).in{transition-delay:.16s}
+.ladder .reveal:nth-child(4).in,.stats .reveal:nth-child(4).in{transition-delay:.24s}
+/* stagger do texto do hero */
+.hgrid>div:first-child>.reveal:nth-child(2).in{transition-delay:.09s}
+.hgrid>div:first-child>.reveal:nth-child(3).in{transition-delay:.18s}
+.hgrid>div:first-child>.reveal:nth-child(4).in{transition-delay:.27s}
+.pill{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .3s ease-in,transform .3s ease-in}
+.in .pill,.glass.in .pill{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.offer .glass.in .pill:nth-child(1){transition-delay:.06s}
+.offer .glass.in .pill:nth-child(2){transition-delay:.14s}
+.offer .glass.in .pill:nth-child(3){transition-delay:.22s}
+.offer .glass.in .pill:nth-child(4){transition-delay:.30s}
+/* hover lift nos cards */
+.rung,.stat{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s}
+.rung:hover,.stat:hover{transform:translateY(-6px);border-color:rgba(76,157,255,.32);box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 26px rgba(76,157,255,.14)}
+/* press feedback nos botões */
+.btn:active,.submit:active{transform:translateY(0) scale(.975)}
+/* brilho varrendo a borda superior dos painéis glass */
+@keyframes glass-sweep{0%{left:-30%}60%,100%{left:120%}}
+.glass.in::before{animation:glass-sweep 2.6s var(--ease) .2s both}
+
+/* reduced-motion: sem slide/blur/stagger/parallax, só crossfade suave de opacidade */
+@media(prefers-reduced-motion:reduce){
+  .reveal{transform:none!important;filter:none!important;opacity:0;transition:opacity .5s ease!important;transition-delay:0s!important}
+  .reveal.in{opacity:1}
+  .pill{transform:none!important;opacity:0;transition:opacity .4s ease!important;transition-delay:0s!important}
+  .in .pill,.glass.in .pill{opacity:1}
+  .rung:hover,.stat:hover{transform:none}
+  .glass.in::before{animation:none}
+}
+
+@media(max-width:900px){
+  .hero{min-height:auto;padding-top:110px}
+  .hgrid{grid-template-columns:1fr}
+  .hero-media{order:2}
+  .ladder{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr;gap:30px}
+  .copy{max-width:none}
+  .field-row{grid-template-columns:1fr}
+  .phone,.btn-ghost{display:none}
+}
+@media(max-width:560px){.ladder{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header id="hdr">
+  <div class="container hdr">
+    <a class="brand" href="#top"><img src="bunker-lp-assets/bunker-logo-branco.png" alt="Bunker" onerror="this.outerHTML='BUNKER'"></a>
+    <div class="hdr-cta">
+      <a class="phone" href="tel:+554123911252">+55 41 2391-1252</a>
+      <a class="btn btn-ghost" href="#como">Como funciona</a>
+      <a class="btn btn-primary" href="#diagnostico" data-cta="header">Receber estimativa em 24h</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- BEAT 0 · GANCHO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hgrid">
+        <div>
+          <span class="eyebrow reveal"><img class="sf" src="bunker-lp-assets/salesforce-logo.svg" alt="Salesforce">Consultoria Salesforce On-Demand · Sem contrato, sem pacote de horas</span>
+          <h1 class="reveal">Você paga <em>100%</em> do Salesforce. E usa menos da metade.</h1>
+          <p class="sub reveal">Você comprou uma Ferrari — e anda de primeira marcha. A Bunker transforma o dado parado no seu Salesforce em previsão de pipeline e decisão comercial, uma demanda por vez. Estimativa de escopo, prazo e valor em 24h. Você só paga depois de validar a entrega.</p>
+          <div class="actions reveal">
+            <a class="btn btn-primary btn-lg" href="#diagnostico" data-cta="hero">Receber estimativa em 24h <span class="arrow">→</span></a>
+            <a class="btn btn-wa-lg btn-lg" href="#" data-wa data-cta="hero-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg> Falar com a Bunker</a>
+          </div>
+        </div>
+        <div class="hero-media reveal r-right">
+          <canvas id="ferrari-canvas" width="640" height="640" aria-label="Ferrari girando"></canvas>
+        </div>
+      </div>
+      <div class="trust reveal">
+        <div><b>+300</b><span>empresas atendidas em Salesforce</span></div>
+        <div><b>24h</b><span>para receber escopo, prazo e valor</span></div>
+        <div><b>R$ 0</b><span>antes de validar a entrega em produção</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 1 · A ANALOGIA -->
+  <section class="statement">
+    <div class="container"><div class="glass reveal r-zoom">
+      <figure class="beat-img"><img src="bunker-lp-assets/ferrari-capa-azul.png" alt="Ferrari azul sendo revelada sob capa em estúdio escuro" style="aspect-ratio:16/9" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <p>Uma Ferrari na mão de quem não sabe dirigir anda igual a um <em>popular</em>.</p>
+      <p class="small">Você tem o CRM mais poderoso do mercado. E ele está parado na garagem, virando caderno de anotações caro.</p>
+    </div></div>
+  </section>
+
+  <!-- BEAT 2 · A DOR -->
+  <section class="statement">
+    <div class="container"><div class="glass reveal r-zoom">
+      <p>Todo fim de mês, a mesma pergunta: "quanto vamos fechar?" E a mesma resposta: <em>depende</em>.</p>
+      <p class="small">A resposta existe — está no seu Salesforce agora. Painel cheio de dado, ninguém lendo a estrada.</p>
+    </div></div>
+  </section>
+
+  <!-- BEAT 3 · A VIRADA -->
+  <section class="statement">
+    <div class="container"><div class="glass reveal r-zoom">
+      <p>O problema nunca foi o carro. É quem está no <em>volante</em>.</p>
+      <p class="small">A Bunker não troca seu Salesforce. Ensina ele a correr.</p>
+    </div></div>
+  </section>
+
+  <!-- BEAT 4 · O MÉTODO / ESCADA -->
+  <section id="como">
+    <div class="container">
+      <div class="head reveal">
+        <span class="eyebrow">O método</span>
+        <h2>Do dado parado à decisão comercial.</h2>
+        <p>Quatro degraus. O mesmo dado que hoje está parado no seu CRM, entregue como previsão.</p>
+      </div>
+      <div class="ladder">
+        <div class="rung reveal"><div class="n">01</div><h3>Organização</h3><p>Campos, funis e rotinas arrumados. O CRM para de ser depósito de anotações do vendedor.</p></div>
+        <div class="rung reveal"><div class="n">02</div><h3>Informação</h3><p>Dashboards que respondem perguntas de negócio — não relatórios que ninguém abre.</p></div>
+        <div class="rung reveal"><div class="n">03</div><h3>Previsibilidade</h3><p>Forecast baseado no comportamento real do seu funil, não no feeling do gestor.</p></div>
+        <div class="rung reveal"><div class="n">04</div><h3>Decisão</h3><p>Onde investir, quem cobrar, o que cortar — com número na mesa antes da reunião.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 5 · PROVA -->
+  <section>
+    <div class="container">
+      <div class="head reveal"><span class="eyebrow">Confiança</span><h2>A promessa, em números.</h2></div>
+      <div class="stats">
+        <div class="stat reveal"><div class="num">43%</div><div class="lbl">dos times usam menos da metade do CRM que pagam</div></div>
+        <div class="stat reveal"><div class="num">+300</div><div class="lbl">empresas atendidas em Salesforce</div></div>
+        <div class="stat reveal"><div class="num">5 dias</div><div class="lbl">de entrega média por demanda</div></div>
+        <div class="stat reveal"><div class="num">24h</div><div class="lbl">para receber escopo, prazo e valor</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 6 · OFERTA ON-DEMAND -->
+  <section class="offer">
+    <div class="container"><div class="glass reveal r-zoom">
+      <figure class="beat-img"><img src="bunker-lp-assets/pitstop-noturno.png" alt="Pit stop de Fórmula 1 à noite com equipe em ação" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <span class="eyebrow">Bunker On-Demand</span>
+      <h2>Estimativa em <em>24h</em>. Pague só depois de validar.</h2>
+      <p class="sub">Como um pit stop: rápido, cirúrgico, sob demanda. Você envia a demanda, em 24h recebe escopo, prazo e valor. Aprovou, entregamos em média em 5 dias — e você só paga depois de ver funcionando em produção. Se não fizer sentido continuar, não continua.</p>
+      <div class="pills">
+        <span class="pill">Sem contrato contínuo</span>
+        <span class="pill">Sem pacote de horas</span>
+        <span class="pill">Pagamento após validação</span>
+        <span class="pill">Entrega média 5 dias</span>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- DIAGNÓSTICO / FORM -->
+  <section class="diag" id="diagnostico">
+    <div class="container">
+      <div class="grid">
+        <div class="copy reveal r-left">
+          <span class="eyebrow"><img class="sf" src="bunker-lp-assets/salesforce-logo.svg" alt="Salesforce">Início do diagnóstico</span>
+          <h2>Comece pela demanda que mais dói.</h2>
+          <p>Descreva em duas linhas o que está travando sua operação no Salesforce — forecast, relatórios, automação, integração. Em até 24 horas você recebe escopo, prazo e valor, sem call de vendas obrigatória no meio do caminho.</p>
+          <p class="note">Você só paga após validar a entrega em produção. Sem contrato, sem compromisso antecipado. Se a estimativa não fizer sentido, a conversa termina ali — sem custo.</p>
+        </div>
+        <div class="card reveal r-right">
+          <form id="lead-form" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="nome">Nome <span class="req">*</span></label><input id="nome" name="nome" placeholder="Seu nome" required></div>
+              <div class="field"><label for="cargo">Cargo</label><input id="cargo" name="cargo" placeholder="Ex.: Diretor Comercial"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="empresa">Empresa <span class="req">*</span></label><input id="empresa" name="empresa" placeholder="Sua empresa" required></div>
+              <div class="field"><label for="email">E-mail corporativo <span class="req">*</span></label><input id="email" name="email" type="email" placeholder="voce@empresa.com" required></div>
+            </div>
+            <div class="field"><label for="telefone">WhatsApp / telefone</label><input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000"></div>
+            <div class="field"><label for="demanda">Sua demanda no Salesforce <img class="sf" src="bunker-lp-assets/salesforce-logo.svg" alt=""> <span class="req">*</span></label><textarea id="demanda" name="demanda" placeholder="Ex.: previsibilidade de pipeline, relatórios de decisão, automação comercial, integração…" required></textarea></div>
+            <button type="submit" class="submit">Receber estimativa em 24h <span class="arrow">→</span></button>
+            <p class="consent">Ao enviar, você concorda em ser contatado pela Bunker sobre esta demanda. Sem spam.</p>
+            <a class="wa-sec" href="#" data-wa data-cta="diag-wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg> Prefere conversar antes? Fale no WhatsApp</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container"><img src="bunker-lp-assets/bunker-logo-branco.png" alt="Bunker" style="height:18px;width:auto;margin:0 auto 14px;opacity:.85" onerror="this.remove()"><br>© 2026 Bunker — Growth &amp; Sales Intelligence · bunkerconsultancy.com</div></footer>
+
+<a class="wa-fab" href="#" data-wa data-cta="float" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.6-3.1-1.3-5.1-4.4-5.3-4.6-.1-.2-1.2-1.6-1.2-3 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.1c.1.2 0 .5-.1.7l-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.3 1.2 2.4 1.5 2.7 1.7.3.1.5.1.7-.1l.8-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.3.1.8-.1 1.4z"/></svg></a>
+
+<script>
+(function(){
+  // CONFIG
+  var WHATSAPP="5541999999999"; // TODO: número oficial da Bunker
+  var WA_MSG="Olá! Tenho uma demanda de Salesforce e gostaria de uma estimativa.";
+  function wa(m){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m||WA_MSG);}
+  [].forEach.call(document.querySelectorAll("[data-wa]"),function(a){a.href=wa();a.target="_blank";a.rel="noopener";});
+  // ferrari 3d: frames por scroll + chroma-key do fundo branco + pouso na seção 2
+  var cv=document.getElementById("ferrari-canvas");
+  if(cv){
+    var ctx=cv.getContext("2d"),TOTAL=121,imgs=new Array(TOTAL);
+    function fsrc(i){return "bunker-lp-assets/frames/frame-"+("00"+(i+1)).slice(-3)+".webp";}
+    function draw(i){
+      var im=imgs[i];
+      if(!(im&&im.complete&&im.naturalWidth))return;
+      ctx.clearRect(0,0,cv.width,cv.height);
+      ctx.drawImage(im,0,0,cv.width,cv.height);
+    }
+    function load(i,cb){
+      if(imgs[i])return cb&&cb();
+      var im=new Image();
+      im.onload=function(){cb&&cb();};
+      im.src=fsrc(i);imgs[i]=im;
+    }
+    load(0,function(){draw(0);});
+    (function chain(i){if(i<TOTAL)load(i,function(){chain(i+1);});})(1);
+    // rotação guiada pelo scroll, com inércia
+    var hero=document.querySelector(".hero"),p=0,target=0,raf=null,last=-1;
+    function retarget(){
+      var range=Math.max(1,hero.offsetHeight*.45);
+      target=Math.max(0,Math.min(1,scrollY/range));
+    }
+    function tick(){
+      p+=(target-p)*.18;
+      if(Math.abs(target-p)<.0012){p=target;raf=null;}
+      else raf=requestAnimationFrame(tick);
+      var f=Math.round(p*(TOTAL-1));
+      if(f!==last){draw(f);last=f;}
+    }
+    function onScroll(){retarget();if(!raf)raf=requestAnimationFrame(tick);}
+    addEventListener("scroll",onScroll,{passive:true});
+    addEventListener("resize",onScroll,{passive:true});
+    onScroll();
+  }
+  // header glass
+  var h=document.getElementById("hdr");
+  addEventListener("scroll",function(){h.classList.toggle("scrolled",scrollY>40);},{passive:true});
+  // reveal reversível — entra ao aparecer, sai ao deixar a viewport
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("in",e.isIntersecting);});},{threshold:.12,rootMargin:"0px 0px -10% 0px"});
+    [].forEach.call(document.querySelectorAll(".reveal"),function(el){io.observe(el);});
+  } else {[].forEach.call(document.querySelectorAll(".reveal"),function(el){el.classList.add("in");});}
+  // count-up dos números (dispara ao entrar na viewport; roda sempre)
+  var counters=document.querySelectorAll(".stat .num,.trust b");
+  [].forEach.call(counters,function(el){el.dataset.full=el.textContent.trim();});
+  function countUp(el){
+    var m=(el.dataset.full||el.textContent).match(/^(\D*)(\d+)(.*)$/);
+    if(!m){return;}
+    var pre=m[1],target=parseInt(m[2],10),suf=m[3],dur=1500,t0=null;
+    if(el._raf)cancelAnimationFrame(el._raf);
+    function step(t){
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=pre+Math.round(target*e)+suf;
+      if(p<1)el._raf=requestAnimationFrame(step);
+      else el.textContent=el.dataset.full;
+    }
+    el.textContent=pre+"0"+suf;
+    el._raf=requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)countUp(e.target);});},{threshold:.55});
+    [].forEach.call(counters,function(el){cio.observe(el);});
+  }
+  // form (validação simples + fallback WhatsApp)
+  var f=document.getElementById("lead-form");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true;["nome","empresa","email","demanda"].forEach(function(id){var v=document.getElementById(id).value.trim();if(v.length<2)ok=false;});
+    var em=document.getElementById("email").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))ok=false;
+    if(!ok){alert("Preencha os campos obrigatórios corretamente.");return;}
+    var ctx="Olá! Sou "+document.getElementById("nome").value+" ("+document.getElementById("empresa").value+"). Demanda de Salesforce:\n\n"+document.getElementById("demanda").value;
+    window.open(wa(ctx),"_blank","noopener");
+    alert("Demanda recebida! Em até 24h você recebe a estimativa.");
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>
